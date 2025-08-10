@@ -1,0 +1,15 @@
+/* Design tokens exported as CSS variables; also mirrored in tokens.json if needed */
+:root {
+  --token-radius: 14px;
+  --token-shadow-in: inset 8px 8px 16px rgba(0,0,0,.5), inset -8px -8px 16px rgba(255,255,255,.06);
+  --token-shadow-out: 0 10px 30px rgba(0,0,0,.4);
+  --token-press-scale: .98;
+  --token-press-tilt: 3deg;
+  --token-press-duration: 140ms;
+  --token-gradient-delta: 12%;
+  /* semantic */
+  --semantic-open: var(--blue-2);
+  --semantic-wfa: var(--amber-1);
+  --semantic-approved: var(--green-1);
+  --semantic-completed: var(--green-1);
+}
