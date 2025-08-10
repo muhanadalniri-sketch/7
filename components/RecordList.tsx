@@ -9,7 +9,10 @@ export default function RecordList({ onEdit }: { onEdit: (r: UnifiedRecord) => v
   const [records, setRecords] = useState<UnifiedRecord[]>([]);
   const [company, setCompany] = useState<'ALL'|'OMAN_OIL'|'NAMA'>('ALL');
   const [status, setStatus] = useState<'ALL'|Status>('ALL');
-  const [monochrome, setMonochrome] = useState<boolean>(() => (localStorage.getItem('chip-mono') === '1'));
+  const [monochrome, setMonochrome] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try { return localStorage.getItem('chip-mono') === '1'; } catch { return false; }
+  });
   const [q, setQ] = useState('');
 
   useEffect(() => { (async () => setRecords(await db.records.toArray()))() }, []);
@@ -27,7 +30,7 @@ export default function RecordList({ onEdit }: { onEdit: (r: UnifiedRecord) => v
       <div style={{ display:'flex', gap:12, alignItems:'center', justifyContent:'space-between' }}>
         <h2>Records</h2>
         <div className="toggle">
-          <input id="mono" type="checkbox" checked={monochrome} onChange={e => { setMonochrome(e.target.checked); localStorage.setItem('chip-mono', e.target.checked ? '1':'0'); }} />
+          <input id="mono" type="checkbox" checked={monochrome} onChange={e => { setMonochrome(e.target.checked); if (typeof window !== 'undefined') localStorage.setItem('chip-mono', e.target.checked ? '1':'0'); }} />
           <label htmlFor="mono">Monochrome chips</label>
         </div>
       </div>

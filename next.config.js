@@ -33,6 +33,6 @@ const withPWA = require('next-pwa')({
 
 module.exports = withPWA({
   reactStrictMode: true,
-  experimental: { appDir: true, optimizePackageImports: ['chart.js'] },
-  images: { unoptimized: true }, // ensures full offline behavior without remote loader
+  experimental: { optimizePackageImports: ['chart.js'] }, // removed appDir
+  images: { unoptimized: true },
 });
